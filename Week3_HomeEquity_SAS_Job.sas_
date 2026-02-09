@@ -1,0 +1,45 @@
+/* Import the homeequity dataset */
+proc import datafile='/home/u64424258/quick-start/homeequity.csv' out=mydata 
+		dbms=csv replace;
+run;
+
+/* Calculate summary statistics for loan_balance */
+proc means data=mydata mean std min max;
+	var loan_balance;
+
+	/* Replace 'loan_balance' with your variable */
+run;
+
+/* Filter the data to include only rows where loan_balance > 5000 */
+data filtered_data;
+	set mydata;
+
+	if loan_balance > 5000;
+run;
+
+/* Print the filtered data (first 10 rows) */
+proc print data=filtered_data (obs=10);
+run;
+
+/* Import the homeequity dataset */
+proc import datafile='/home/u64424258/quick-start/homeequity.csv' out=mydata 
+		dbms=csv replace;
+run;
+
+/* Calculate summary statistics for loan_balance */
+proc means data=mydata mean std min max;
+	var loan_balance;
+
+	/* Replace 'loan_balance' with your variable */
+run;
+
+/* Filter the data to include only rows where loan_balance > 5000 */
+data filtered_data;
+	set mydata;
+
+	if loan_balance > 5000;
+run;
+
+/* Print the filtered data (first 10 rows) */
+proc print data=filtered_data (obs=10);
+run;
